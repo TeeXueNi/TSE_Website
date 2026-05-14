@@ -1,0 +1,16 @@
+This is a clinic appointment system, which include patients, doctor and clinic staff.
+This project will required xampp and visual code.
+
+database name: clinic
+
+Patient Login
+Email: gohsiewwen2004@gmail.com
+Password: siewwen123
+
+Doctor Login
+Doctor ID: DR-2573
+Password: Doctor123
+
+Admin Login
+Admin ID: AD-0007
+Password: Jessica123
