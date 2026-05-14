@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success {
+            color: #28a745;
+            display: none;
+            margin-bottom: 15px;
+        }
+
+        .password-strength {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .weak { color: #dc3545; }
+        .medium { color: #ffc107; }
+        .strong { color: #28a745; }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .valid { border-color: #28a745; }
+        .invalid { border-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Patient Registration</h2>
+        <div class="success" id="successMessage">Registration successful!</div>
+        
+        <form id="registrationForm" action="process.php" method="POST">
+            <!-- Full Name -->
+            <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="email" name="email" required>
+                <div class="error" id="emailError">Invalid email format</div>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+                <label>Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+                <div class="error" id="phoneError">Phone must start with 01 and be 10-12 digits</div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="password" name="password" required>
+                <div class="password-strength" id="passwordStrength"></div>
+                <div class="error" id="passwordError">Password must be at least 6 characters</div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group">
+                <label>Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+                <label>Gender:</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <!-- IC Number -->
+            <div class="form-group">
+                <label>IC Number:</label>
+                <input type="text" id="ic" name="ic" required>
+                <div class="error" id="icError">IC number must contain only numbers</div>
+            </div>
+
+            <!-- Address -->
+            <div class="form-group">
+                <label>Address:</label>
+                <textarea id="address" name="address" required></textarea>
+            </div>
+
+            <!-- Emergency Contact -->
+            <div class="form-group">
+                <label>Emergency Contact:</label>
+                <input type="tel" id="emergencyContact" name="emergencyContact" required>
+                <div class="error" id="emergencyContactError">Invalid emergency contact number</div>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Real-time validation
+            $('#email').on('input', validateEmail);
+            $('#phone').on('input', validatePhone);
+            $('#password').on('input', validatePassword);
+            $('#ic').on('input', validateIC);
+            $('#emergencyContact').on('input', validateEmergencyContact);
+
+            // Form submission handler
+            $('#registrationForm').submit(function(e) {
+                e.preventDefault();
+                
+                if(validateForm()) {
+                    // Submit form via AJAX if needed
+                    // Alternatively, let normal form submission happen
+                    this.submit();
+                    $('#successMessage').show();
+                }
+            });
+
+            function validateEmail() {
+                const email = $('#email').val();
+                const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                toggleValidation($('#email'), $('#emailError'), isValid);
+                return isValid;
+            }
+
+            function validatePhone() {
+                const phone = $('#phone').val();
+                const isValid = /^01\d{9,11}$/.test(phone);
+                toggleValidation($('#phone'), $('#phoneError'), isValid);
+                return isValid;
+            }
+
+            function validatePassword() {
+                const password = $('#password').val();
+                const isValidLength = password.length >= 6;
+                const strength = checkPasswordStrength(password);
+                
+                $('#passwordStrength').html(`Password Strength: <span class="${getStrengthClass(strength)}">${getStrengthText(strength)}</span>`);
+                toggleValidation($('#password'), $('#passwordError'), isValidLength);
+                return isValidLength;
+            }
+
+            function validateIC() {
+                const ic = $('#ic').val();
+                const isValid = /^\d+$/.test(ic);
+                toggleValidation($('#ic'), $('#icError'), isValid);
+                return isValid;
+            }
+
+            function validateEmergencyContact() {
+                const emergencyContact = $('#emergencyContact').val();
+                const isValid = /^01\d{9,11}$/.test(emergencyContact);
+                toggleValidation($('#emergencyContact'), $('#emergencyContactError'), isValid);
+                return isValid;
+            }
+
+            function checkPasswordStrength(password) {
+                let strength = 0;
+                if (password.length >= 6) strength++;
+                if (password.match(/[A-Z]/)) strength++;
+                if (password.match(/[a-z]/)) strength++;
+                if (password.match(/[0-9]/)) strength++;
+                if (password.match(/[^A-Za-z0-9]/)) strength++;
+                return strength;
+            }
+
+            function getStrengthText(strength) {
+                return ['Weak', 'Medium', 'Strong'][Math.min(strength-1, 2)] || 'Weak';
+            }
+
+            function getStrengthClass(strength) {
+                return ['weak', 'medium', 'strong'][Math.min(strength-1, 2)] || 'weak';
+            }
+
+            function toggleValidation(field, errorElement, isValid) {
+                if (isValid) {
+                    field.removeClass('invalid').addClass('valid');
+                    errorElement.hide();
+                } else {
+                    field.removeClass('valid').addClass('invalid');
+                    errorElement.show();
+                }
+            }
+
+            function validateForm() {
+                const validations = [
+                    validateEmail(),
+                    validatePhone(),
+                    validatePassword(),
+                    validateIC(),
+                    validateEmergencyContact(),
+                    $('#gender').val() !== '',
+                    $('#dob').val() !== '',
+                    $('#address').val() !== ''
+                ];
+
+                return validations.every(v => v);
+            }
+        });
+    </script>
+</body>
+</html>

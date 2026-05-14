@@ -1,0 +1,326 @@
+.available {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: white;
+    position: relative;
+}
+
+.back-button {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.title {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.menu-icon {
+    font-size: 24px;
+}
+
+.doctor-profile {
+    background: rgba(92, 79, 167, 1);
+    padding: 20px;
+    color: white;
+    position: relative;
+    height: 200px;
+}
+
+.doctor-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin: -80px 15px 0;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #FFB5DA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -60px auto 10px;
+    border: 4px solid white;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+}
+
+.doctor-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.doctor-info {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.doctor-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.doctor-title {
+    font-size: 16px;
+    color: #333;
+}
+
+.hospital-info {
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.schedule-section {
+    background-color: white;
+    margin-top: 15px;
+    padding: 15px;
+}
+
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.schedule-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.refresh-btn {
+    color: rgba(92, 79, 167, 1);
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.days-container {
+    overflow-x: auto;
+    margin-bottom: 15px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.days-row {
+    display: flex;
+    width: 100%;
+    min-width: 100%;
+    justify-content: center;
+    padding: 0 5px; /* Small padding to prevent edge cutoff */
+}
+
+.day-cell {
+    padding: 12px 8px;
+    flex: 1; /* Make each day cell take equal space */
+    min-width: calc(100% / 7 - 4px); /* Ensure 7 days fit properly with small gap */
+    max-width: calc(100% / 7 - 4px);
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    margin: 0 2px; /* Small margin between cells for visual separation */
+}
+
+.day-date {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.day-name {
+    font-size: 14px;
+    color: #666;
+}
+
+.footer-hint {
+    text-align: center;
+    color: #999;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.follow-btn {
+    position: absolute;
+    right: 20px;
+    top: 30px;
+    background-color: #ffb020;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.day-cell.selected {
+    border-bottom: 2px solid #ef4390;
+    color: #ef4390;
+}
+
+.day-cell.disabled {
+    color: #ccc;
+}
+
+.schedule-container {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.timetable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.timetable th, .timetable td {
+    border: 1px solid #e0e0e0;
+    padding: 5px;
+    font-size: 17px;
+}
+
+.timetable th {
+    background-color: #FFB5DA;
+    text-align: center;
+    font-weight: normal;
+}
+
+.time-column {
+    width: 70px;
+    text-align: center;
+    font-weight: bold;
+    background-color: #f5f5f5;
+}
+
+.time-slot {
+    height: 40px;
+    background-color: #FFF0F7;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 3px;
+    color: rgba(92, 79, 167, 1);
+    font-size: 15px;
+    padding: 5px;
+    align-content: center;
+}
+
+.time-slot:hover {
+    background-color: rgba(92, 79, 167, 1);
+    color: white;
+}
+
+.time-slot-price {
+    margin-top: 3px;
+    font-size: 11px;
+}
+
+.footer-hint {
+    text-align: center;
+    color: #999;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.follow-btn {
+    position: absolute;
+    right: 20px;
+    top: 30px;
+    background-color: #ffb020;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.schedule-container {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    overflow-x: auto;
+}
+
+.no-slots {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+}
+
+/* Weekend styles */
+.day-cell.weekend {
+    background-color: #f8f9fa !important;
+    color: #6c757d !important;
+    opacity: 0.6;
+}
+
+.day-cell.weekend.selected {
+    background-color: #e9ecef !important;
+    color: #495057 !important;
+}
+
+.closed-notice {
+    background-color: #f8d7da !important;
+    color: #721c24 !important;
+    padding: 20px !important;
+    border-radius: 8px !important;
+    text-align: center !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    border: 1px solid #f5c6cb !important;
+    margin: 20px 0 !important;
+}
+
+.closed-icon {
+    font-size: 24px !important;
+    margin-bottom: 10px !important;
+    display: block !important;
+}
+
+/* Booked slot styles */
+.booked-slot {
+    background-color: #f8d7da !important;
+    color: #721c24 !important;
+    border: 1px solid #f5c6cb !important;
+    cursor: not-allowed !important;
+    opacity: 0.7;
+}
+
+.booked-slot:hover {
+    background-color: #f8d7da !important;
+    transform: none !important;
+}
+
+/* Break time styles */
+.break-row {
+    background-color: #f5f5f5 !important;
+}
+
+.break-time {
+    color: #999!important;
+    font-style: italic!important;
+}
+
+.break-notice {
+    background-color: #fff3cd!important;
+    color: #856404!important;
+    padding: 8px 12px!important;
+    border-radius: 4px!important;
+    text-align: center!important;
+    font-size: 14px!important;
+    border: 1px solid #ffeaa7!important;
+    margin: 2px 0!important;
+}

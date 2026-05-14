@@ -1,0 +1,103 @@
+/* Patient Information Card */
+.patient-avatar {
+    text-align: center;
+    font-size: 80px;
+    color: #DFD3C3;
+    margin-bottom: 15px;
+}
+
+.quick-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #BDB395;
+}
+
+/* Treatment Form Styles */
+#treatmentForm {
+    padding: 0 10px;
+}
+
+#treatmentForm .form-label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+#treatmentForm .form-control,
+#treatmentForm .form-select {
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+#treatmentForm textarea.form-control {
+    min-height: 100px;
+}
+
+/* Medication Items */
+#selectedMedications .border.rounded {
+    margin-bottom: 15px;
+    background-color: #f8f9fa;
+}
+
+.quantity-input {
+    max-width: 80px;
+}
+
+/* Price Summary */
+#totalPriceContainer {
+    margin: 20px 0;
+    /* background-color: #F2EAD3; */
+}
+
+#totalPriceContainer h5 {
+    font-size: 18px;
+}
+
+#totalPrice {
+    font-weight: 700;
+}
+
+/* Form Buttons */
+#savePrescriptionBtn {
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .quick-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .stat-card {
+        padding: 8px 15px;
+    }
+    
+    #treatmentForm {
+        padding: 0;
+    }
+}
+
+h6, #totalPriceContainer{
+    background-color: #F2EAD3;
+}

@@ -1,0 +1,189 @@
+.patient-treatment .card-title{
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0;
+}
+.patient-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 25px auto 15px;
+    background: #E5D9F2;
+    color: #7D8ABC;
+    font-size: 5rem;
+}
+.patient-basic {
+    margin-bottom: 30px;
+}
+.info-item {
+    margin-bottom: 12px;
+}
+.info-label {
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9em;
+}
+.info-value {
+    padding: 5px 0;
+}
+.section-title {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+    margin: 25px 0 15px;
+    font-size: 1.1em;
+}
+.treatment-card {
+    border-left: 4px solid #3498db;
+    background: #f8fafc;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 0 6px 6px 0;
+}
+.treatment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.treatment-date {
+    color: #7f8c8d;
+    font-size: 0.85em;
+}
+.treatment-diagnosis {
+    font-weight: 600;
+    color: #2c3e50;
+}
+.treatment-details {
+    margin-top: 10px;
+    padding-left: 10px;
+    font-size: 0.95em;
+
+    p{
+        margin-bottom: 0;
+        margin-top: 10px;
+    }
+}
+.medication-item {
+    display: flex;
+    margin-bottom: 5px;
+}
+.medication-name {
+    font-weight: 500;
+    min-width: 200px;
+}
+.quick-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+.stat-card {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+}
+.stat-value {
+    font-weight: 600;
+    font-size: 1.2em;
+    color: #2c3e50;
+}
+.stat-label {
+    font-size: 0.8em;
+    color: #7f8c8d;
+}
+
+/* Add Treatment */
+#medicineTableContainer {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+#medicineTable thead th {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+#selectedMedications .row {
+    margin-bottom: 10px;
+}
+
+
+
+/* treatment table */
+.tt{
+    tr{
+        border-radius: 10px;
+        padding: 2px 30px;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        align-items: center;
+    }
+    th{
+        height: 70px;
+    }
+    td{
+        border-bottom-width: 0;
+    }
+    .table-row {
+        background-color: #ffffff;
+        box-shadow: 0px 0px 9px 0px rgba(0,0,0,0.1);
+    }
+    .otcol-1 {
+        flex-basis: 15%;
+    }
+    .otcol-2 {
+        flex-basis: 20%;
+    }
+    .otcol-3 {
+        flex-basis: 35%;
+    }
+    .otcol-4 {
+        flex-basis: 15%;
+    }
+    .otcol-5 {
+        flex-basis: 15%;
+    }
+
+    .view-treatment{
+        padding: 6px 10px;
+        background: #5a50a2;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+        text-align: center;
+        margin-right: 5px;
+    }
+    .view-treatment:hover{
+        background-color: #48407d;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(90, 80, 162, 0.2);
+    }
+}
+
+#viewpatient{
+    padding: 6px 10px;
+    background: #5a50a2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    text-align: center;
+    margin-right: 5px;
+}
+
+#viewpatient:hover{
+    background-color: #48407d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(90, 80, 162, 0.2);
+}
